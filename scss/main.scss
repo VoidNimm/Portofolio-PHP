@@ -1,0 +1,13 @@
+// Main SCSS Entry Point
+
+// 1. Tokens & Variables
+@import 'tokens';
+
+// 2. Base Styles (reset, typography, etc.)
+@import 'base';
+
+// 3. Layout Styles (grid, container, sections)
+@import 'layout';
+
+// 4. Component Styles (header, footer, buttons, cards)
+@import 'components';

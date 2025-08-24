@@ -1,0 +1,124 @@
+// ==========================================================================
+// Component Styles
+// ==========================================================================
+// Styling for individual, reusable components.
+
+// --- Site Header & Navigation ---
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: var(--space-sm) 0;
+    background-color: rgba(11, 11, 12, 0.8); // Semi-transparent background
+    backdrop-filter: blur(10px);
+    border-bottom: var(--border-width) solid var(--color-border);
+    transition: background-color var(--transition-fast);
+
+    .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.brand a {
+    font-weight: 800;
+    font-size: var(--font-size-body-large);
+    color: var(--color-text-main);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: var(--space-md);
+}
+
+.main-nav a {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-body);
+    padding: var(--space-xs) 0;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--color-accent);
+        transition: width var(--transition-fast);
+    }
+
+    &:hover,
+    &:focus,
+    &.active {
+        color: var(--color-text-main);
+    }
+
+    &:hover::after,
+    &:focus::after,
+    &.active::after {
+        width: 100%;
+    }
+}
+
+
+// --- Site Footer ---
+.site-footer {
+    padding: var(--space-lg) 0;
+    background-color: var(--color-surface);
+    border-top: var(--border-width) solid var(--color-border);
+
+    .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+    }
+
+    .footer-copyright {
+        color: var(--color-text-muted);
+        font-size: var(--font-size-small);
+    }
+}
+
+
+// --- Back to Top Button ---
+#back-to-top {
+    position: fixed;
+    bottom: var(--space-md);
+    right: var(--space-md);
+    z-index: 100;
+
+    // Appearance
+    background-color: var(--color-accent);
+    color: var(--color-background);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+
+    // State
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity var(--transition-medium), transform var(--transition-medium), visibility var(--transition-medium);
+
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    svg {
+        width: 24px;
+        height: 24px;
+        margin: auto;
+    }
+}

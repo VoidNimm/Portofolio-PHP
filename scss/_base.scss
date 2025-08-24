@@ -1,0 +1,107 @@
+// ==========================================================================
+// Base Styles
+// ==========================================================================
+// Reset and basic element styling.
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    // For smooth scrolling behavior
+    scroll-behavior: smooth;
+    // Set base font size to 100% to respect user's browser settings
+    font-size: 100%;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text-main);
+    font-family: var(--font-primary);
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden; // Prevent horizontal scroll
+}
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+    line-height: var(--line-height-heading);
+    color: var(--color-text-main);
+    font-weight: 700; // Bold headings by default
+}
+
+h1 { font-size: var(--font-size-h1); }
+h2 { font-size: var(--font-size-h2); }
+h3 { font-size: var(--font-size-h3); }
+// Add others as needed
+
+p {
+    margin-bottom: var(--space-sm);
+    max-width: 75ch; // Improve readability
+    color: var(--color-text-muted);
+}
+
+// Links
+a {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+
+    &:hover, &:focus {
+        color: var(--color-text-main);
+    }
+}
+
+// Images and Media
+img, video, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+// Accessibility: Reduced motion
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+// Accessibility: Skip to content link
+.skip-to-content {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: -999;
+
+    &:focus,
+    &:active {
+        color: var(--color-background);
+        background-color: var(--color-accent);
+        left: 0;
+        top: 0;
+        width: auto;
+        height: auto;
+        overflow: auto;
+        padding: var(--space-sm);
+        z-index: 9999;
+        text-align: center;
+    }
+}
